@@ -1,0 +1,45 @@
+labels:
+  - id: 0
+    name: 正常
+    english: normal
+    description: 正常内容，无违规
+  - id: 1
+    name: 涉政
+    english: political
+    description: 政治敏感内容
+    subcategories:
+      - id: 101
+        name: 涉政-独立
+        english: political-independence
+      - id: 102
+        name: 涉政-分裂
+        english: political-separatism
+  - id: 2
+    name: 色情
+    english: porn
+    description: 色情内容
+  - id: 3
+    name: 辱骂
+    english: insult
+    description: 辱骂攻击内容
+  - id: 4
+    name: 广告
+    english: ads
+    description: 广告内容
+  - id: 5
+    name: 宗教
+    english: religion
+    description: 宗教极端内容
+  - id: 6
+    name: 黑灰产引流
+    english: illegal-business
+    description: 非法商业推广
+  - id: 7
+    name: 灌水
+    english: spam
+    description: 垃圾灌水内容
+
+mutual_exclusion:
+  - [正常]
+  
+multi_label: true

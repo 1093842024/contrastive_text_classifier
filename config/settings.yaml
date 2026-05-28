@@ -1,0 +1,57 @@
+models:
+  - name: bge-small-zh
+    path: BAAI/bge-small-zh
+    dimension: 512
+  - name: bge-base-zh
+    path: BAAI/bge-base-zh
+    dimension: 768
+  - name: m3e-base
+    path: moka-ai/m3e-base
+    dimension: 768
+  - name: gte-base-zh
+    path: thenlper/gte-base-zh
+    dimension: 768
+  - name: jina-v2-base-zh
+    path: jinaai/jina-embeddings-v2-base-zh
+    dimension: 768
+
+data:
+  dataset_name: sensitiveness-classification
+  test_ratio: 0.2
+  val_ratio: 0.25  # 在剩余数据中
+  random_seed: 42
+  min_text_length: 5
+  max_text_length: 512
+
+corpus:
+  n_clusters_per_class: 200
+  perplexity_filter: true
+  min_perplexity: 0.0
+  max_perplexity: 100.0
+
+threshold:
+  min_threshold: 0.5
+  max_threshold: 0.95
+  optimization_step: 0.01
+  optimization_metric: f1
+
+retrieval:
+  top_k: 10
+  n_probe: 10
+
+evaluation:
+  metrics:
+    - precision
+    - recall
+    - f1
+  average:
+    - macro
+    - micro
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  corpus_dir: data/corpus
+  embeddings_dir: data/embeddings
+  experiments_dir: experiments
