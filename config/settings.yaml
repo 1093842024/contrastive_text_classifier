@@ -30,8 +30,8 @@ corpus:
   max_perplexity: 100.0
 
 threshold:
-  min_threshold: 0.5
-  max_threshold: 0.95
+  min_threshold: 0.3
+  max_threshold: 0.9
   optimization_step: 0.01
   optimization_metric: f1
 

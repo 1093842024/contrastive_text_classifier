@@ -5,6 +5,65 @@ from typing import Optional
 from loguru import logger
 
 
+def download_tnews_dataset(
+    output_dir: Path | str = "data/raw",
+    dataset_name: str = "C-MTEB/TNews-classification"
+) -> pd.DataFrame:
+    """下载TNews新闻分类数据集
+    
+    数据集来源：HuggingFace - C-MTEB/TNews-classification
+    今日头条新闻分类，15个类别，53360条训练样本
+    
+    Args:
+        output_dir: 输出目录
+        dataset_name: HuggingFace数据集名称
+    
+    Returns:
+        数据集DataFrame（合并train+validation，test标签已脱敏不使用）
+    """
+    from datasets import load_dataset
+    
+    logger.info(f"Downloading dataset: {dataset_name}")
+    
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    try:
+        dataset = load_dataset(dataset_name)
+        
+        # 合并train和validation（test标签为-1已脱敏）
+        train_df = pd.DataFrame(dataset["train"])
+        val_df = pd.DataFrame(dataset["validation"])
+        
+        # 统一列名：label -> labels
+        train_df = train_df.rename(columns={"label": "labels"})
+        val_df = val_df.rename(columns={"label": "labels"})
+        
+        # 去掉idx列
+        if "idx" in train_df.columns:
+            train_df = train_df.drop(columns=["idx"])
+        if "idx" in val_df.columns:
+            val_df = val_df.drop(columns=["idx"])
+        
+        # 过滤掉标签为-1的样本
+        train_df = train_df[train_df["labels"] != -1]
+        val_df = val_df[val_df["labels"] != -1]
+        
+        # 合并
+        df = pd.concat([train_df, val_df], ignore_index=True)
+        
+        # 保存原始数据
+        output_file = output_dir / "tnews_raw.csv"
+        df.to_csv(output_file, index=False, encoding="utf-8")
+        logger.info(f"Dataset saved to: {output_file} ({len(df)} samples)")
+        
+        return df
+    
+    except Exception as e:
+        logger.error(f"Failed to download dataset: {e}")
+        raise
+
+
 def download_sensitiveness_dataset(
     output_dir: Path | str = "data/raw",
     dataset_name: str = "dirtycomputer/sensitiveness-classification"
@@ -96,7 +155,8 @@ def prepare_dataset(
         (df["text_cleaned"].str.len() <= max_length)
     ].copy()
     
-    # 使用清洗后的文本
+    # 使用清洗后的文本（先删原列再重命名，避免列名重复）
+    df = df.drop(columns=[text_column])
     df = df.rename(columns={"text_cleaned": "text"})
     df = df[["text", label_column]].dropna()
     

@@ -20,6 +20,7 @@ wheels/
 .installed.cfg
 *.egg
 
+
 # Virtual environments
 .venv/
 venv/
@@ -37,6 +38,7 @@ data/raw/*
 data/processed/*
 data/corpus/*
 data/embeddings/*
+data/embeddings_cache/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/corpus/.gitkeep

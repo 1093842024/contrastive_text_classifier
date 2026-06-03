@@ -1,45 +1,68 @@
+# TNews 今日头条新闻分类标签体系
+# 数据集: C-MTEB/TNews-classification (15类, 63360条样本)
+
 labels:
   - id: 0
-    name: 正常
-    english: normal
-    description: 正常内容，无违规
+    name: 故事
+    english: story
+    description: 故事类新闻
   - id: 1
-    name: 涉政
-    english: political
-    description: 政治敏感内容
-    subcategories:
-      - id: 101
-        name: 涉政-独立
-        english: political-independence
-      - id: 102
-        name: 涉政-分裂
-        english: political-separatism
+    name: 文化
+    english: culture
+    description: 文化类新闻
   - id: 2
-    name: 色情
-    english: porn
-    description: 色情内容
+    name: 娱乐
+    english: entertainment
+    description: 娱乐类新闻
   - id: 3
-    name: 辱骂
-    english: insult
-    description: 辱骂攻击内容
+    name: 体育
+    english: sports
+    description: 体育类新闻
   - id: 4
-    name: 广告
-    english: ads
-    description: 广告内容
+    name: 财经
+    english: finance
+    description: 财经类新闻
   - id: 5
-    name: 宗教
-    english: religion
-    description: 宗教极端内容
+    name: 房产
+    english: real_estate
+    description: 房产类新闻
   - id: 6
-    name: 黑灰产引流
-    english: illegal-business
-    description: 非法商业推广
+    name: 汽车
+    english: automobile
+    description: 汽车类新闻
   - id: 7
-    name: 灌水
-    english: spam
-    description: 垃圾灌水内容
+    name: 教育
+    english: education
+    description: 教育类新闻
+  - id: 8
+    name: 科技
+    english: technology
+    description: 科技类新闻
+  - id: 9
+    name: 军事
+    english: military
+    description: 军事类新闻
+  - id: 10
+    name: 旅游
+    english: travel
+    description: 旅游类新闻
+  - id: 11
+    name: 世界
+    english: world
+    description: 国际新闻
+  - id: 12
+    name: 股票
+    english: stocks
+    description: 股票类新闻
+  - id: 13
+    name: 农业
+    english: agriculture
+    description: 农业类新闻
+  - id: 14
+    name: 游戏
+    english: games
+    description: 游戏类新闻
 
-mutual_exclusion:
-  - [正常]
-  
-multi_label: true
+mutual_exclusion: []
+
+multi_label: false
